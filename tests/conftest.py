@@ -6,6 +6,7 @@ and provides an autouse `_reset_orders` fixture that restores the in-memory
 """
 import copy
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -18,7 +19,7 @@ _ORIGINAL_ORDERS = copy.deepcopy(broken_mcp_server._orders)
 
 
 @pytest.fixture(autouse=True)
-def _reset_orders() -> None:
+def _reset_orders() -> Iterator[None]:
     """Restore `_orders` to its initial state after each test.
 
     Implements: support for REQ-009..REQ-013 isolation.
