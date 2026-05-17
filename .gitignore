@@ -1,0 +1,23 @@
+# macOS metadata
+._*
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual envs
+.venv/
+venv/
+
+# Editor noise
+.~lock.*
+.vscode/
+.idea/
+
+# Local Claude/agent artifacts (transcript stays local)
+.claude/runs/
