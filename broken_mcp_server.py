@@ -47,10 +47,25 @@ def get_order(order_id: str) -> dict:
 
 @mcp.tool()
 def process(x: str) -> str:
-    """Does the processing."""
-    # ↑↑↑ DELIBERATELY BAD DESCRIPTION — this is what you must fix.
-    # The tool actually filters orders by customer_id and returns a JSON-encoded list.
-    # The model has no way to know that from this description.
+    """Search for orders by customer_id and return matching orders as a JSON list.
+
+    Purpose: Find all orders belonging to a given customer. Use this tool when
+        the user asks about a customer's orders (e.g. 'show me all orders for
+        customer C-42', 'what has C-17 ordered?', 'list orders by customer X').
+    Inputs:
+        x (str): The customer_id to search for, e.g. 'C-42' or 'C-17'.
+            Matched exactly against the customer_id field on each order.
+    Side effects: None. Read-only — does not mutate the orders database.
+    Returns: A JSON-encoded list (str) of matching order objects. Each object
+        contains keys {order_id, customer_id, total, status}. Returns the
+        string '[]' (empty JSON list) when no orders match the customer_id.
+    Failure modes:
+        - Unknown customer_id -> '[]' (never raises)
+        - Empty string customer_id -> '[]'
+    Example:
+        process('C-42')
+        -> '[{"order_id": "ORD-001", "customer_id": "C-42", "total": 199.99, "status": "shipped"}, {"order_id": "ORD-002", "customer_id": "C-42", "total": 49.5, "status": "pending"}]'
+    """
     import json
     matching = [
         {"order_id": oid, **rec}
